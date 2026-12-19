@@ -82,7 +82,7 @@ nav a:hover{color:var(--ink)}
     <span class="role">&gt; <b id="rot">DFIR Analyst</b></span>
     <h1>I investigate what happened, then build the rules <span class="hl">so it doesn't happen quietly again.</span></h1>
     <p>Cybersecurity graduate (IT, Taif University, honors) who completed Digital Forensics &amp; Incident Response training at Tuwaiq Academy. I work across Windows, memory and mobile forensics, Wazuh detection engineering, CTI, and the new field of AI agent forensics.</p>
-    <div class="ctas"><a class="btn p" href="#cases">Open case files</a><a class="btn" href="https://github.com/Vvi89" target="_blank" rel="noopener">GitHub</a><a class="btn" href="https://www.linkedin.com/in/mai-al-hadi-b674a1284/" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="#contact">Contact</a></div>
+    <div class="ctas"><a class="btn p" href="#cases">Open case files</a><a class="btn" href="https://github.com/Vvi89" target="_blank" rel="noopener">GitHub</a><a class="btn" href="https://www.linkedin.com/in/mai-al-hadi-b674a1284/" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://vvi89.github.io/Mai_Al-Hadi_CV.pdf" target="_blank" rel="noopener">CV</a><a class="btn" href="#contact">Contact</a></div>
   </div>
   <div class="term" aria-label="Interactive terminal">
     <div class="bar"><i></i><i></i><i></i><span>mai@dfir-lab: ~/portfolio</span></div>
@@ -270,7 +270,7 @@ footer{padding:22px max(5vw,16px);color:var(--mute);font-size:14px;text-align:ce
 <section class="band" id="contact"><div class="wrap">
   <h2>Open to DFIR and SOC roles.</h2>
   <p>I want to start in a hands-on technical role where I can learn fast and work hard. If you have a case, I'd like to hear about it.</p>
-  <div class="cl"><a href="https://github.com/Vvi89" target="_blank" rel="noopener">github.com/Vvi89</a><a href="https://www.linkedin.com/in/mai-al-hadi-b674a1284/" target="_blank" rel="noopener">LinkedIn</a><span>Email address</span><span>CV (PDF)</span></div>
+  <div class="cl"><a href="https://github.com/Vvi89" target="_blank" rel="noopener">github.com/Vvi89</a><a href="https://www.linkedin.com/in/mai-al-hadi-b674a1284/" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:mai.9alsubaie@gmail.com">mai.9alsubaie@gmail.com</a><a href="https://vvi89.github.io/Mai_Al-Hadi_CV.pdf" target="_blank" rel="noopener">Download CV (PDF)</a></div>
 </div></section>
 <footer>Mai Al-Hadi · Riyadh, Saudi Arabia</footer>
 
@@ -293,6 +293,26 @@ dialog::backdrop{background:rgb(0 0 0/.65)}
 .gal figcaption{font-size:14px;color:var(--mute);margin-top:6px}
 .gn{display:flex;gap:8px;justify-content:flex-end}
 .gn button{min-width:44px;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.fl{margin-top:10px;padding:16px;border-radius:12px;background:#0b0d0f;border:1px solid var(--line)}
+.fl>small{display:block;font:600 13px var(--mono);color:var(--c);margin-bottom:12px}
+.fr{display:flex;align-items:stretch;gap:0;overflow-x:auto;padding-bottom:4px}
+.fs{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:6px;padding:10px;border-radius:10px;background:#15191d;position:relative}
+.fs i{font:700 12px var(--mono);font-style:normal;width:24px;height:24px;display:grid;place-items:center;border-radius:50%;background:var(--c);color:#111315}
+.fs b{font-size:14.5px;hyphens:auto;-webkit-hyphens:auto;line-height:1.25;color:var(--ink)}
+.fs span{font-size:13px;line-height:1.35;color:var(--mute)}
+.fs ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.fs li{font-size:13px;padding:5px 8px;border-radius:6px;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--ink);border-inline-start:2px solid var(--c)}
+.fs:has(ul){flex-grow:1.6}
+.fs.end{background:color-mix(in srgb,var(--ai) 12%,#15191d);box-shadow:inset 0 0 0 1px rgb(199 244 100/.45)}
+.fs.end i{background:var(--ai)}
+.fs.bad{box-shadow:inset 0 0 0 1px rgb(255 90 99/.5)}.fs.bad i{background:var(--dfir)}
+.fc{flex:0 0 20px;position:relative;align-self:center;height:2px;background:color-mix(in srgb,var(--c) 45%,transparent)}
+.fc::after{content:"";position:absolute;top:-3px;left:0;width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c);animation:run 1.8s linear infinite}
+@keyframes run{to{left:calc(100% - 8px)}}
+@media(max-width:640px){.fr{flex-direction:column}.fs{min-width:0}.fc{flex:0 0 22px;width:2px;height:auto;align-self:center}.fc::after{left:-3px;top:0;animation:runv 1.8s linear infinite}@keyframes runv{to{top:calc(100% - 8px)}}}
+.dgm{background:#0b0d0f;border:1px solid var(--line);border-radius:12px;padding:16px}
+.dgm svg{width:100%;height:auto;display:block}
+.dgm text{font-family:"IBM Plex Sans",sans-serif}
 .dart{position:relative;aspect-ratio:16/6;border-radius:10px;overflow:hidden;background:radial-gradient(120% 90% at 100% 0,color-mix(in srgb,var(--c) 40%,transparent),transparent 60%),repeating-linear-gradient(45deg,rgb(255 255 255/.03) 0 2px,transparent 2px 14px),#14171a}
 .dart b{position:absolute;inset-inline-end:20px;bottom:-12px;font:700 clamp(80px,14vw,130px)/1 "IBM Plex Mono",monospace;color:var(--c);opacity:.5}
 .dart span{position:absolute;inset-inline-start:20px;top:16px;font:600 14px var(--mono);color:var(--c)}
@@ -316,12 +336,12 @@ const C=[
  did:["Built 23 use cases and 45 behaviour-based rules covering 15 MITRE ATT&CK techniques, each verified live","Monitored three environments: the PHP citizen portal, Windows endpoints with Sysmon, and a Kali attacker","Wrote correlation rules that confirm success, not just attempts: credential stuffing that worked, MFA bypass, account takeover, SQLi auth bypass","Built a mini PHP citizen portal with its own logs and wrote a custom decoder for them","Added a correlation rule that confirms ransomware from multiple signals","Built a custom Wazuh dashboard with MITRE ATT&CK, severity and rule-hit panels","Wrote a 38-page report and a presentation, and ran cases live for evaluation"],
  out:"Earned Tuwaiq Academy's Cyber Detection Engineering Excellence Award.",
  tools:["Wazuh","Sysmon","Custom decoders","MITRE ATT&CK","Apache","Kali Linux"]},
-{id:"CASE-02",k:"scti",t:"SCTI: a Saudi cyber threat intelligence platform",d:["CTI","AI"],s:"team",y:"Dec 2026",hd:"The platform",
- sum:"A team-built CTI platform focused on threats to Saudi Arabia, with an AI agent layer that runs on local models.",
- prob:"Threat intelligence for the region is scattered across many sources, and sensitive investigation data should not leave the analyst's environment.",
- did:["Hermes Agent as the platform's AI layer, with five agents: one investigates, one reviews its work, and three monitor the dark web, social media and network analysis","Local-first: the model runs on the platform's own server through LM Studio, so no data leaves it","Next: a RAG feature over the platform's intelligence, and real dark-web collection"],
- out:"Demoed in December 2026. Active development.",
- tools:["Hermes Agent","LM Studio","RAG","AI agents","Threat reports"]},
+{id:"CASE-02",k:"scti",t:"SCTI: Saudi Cyber Threat Intelligence Platform",d:["CTI","AI"],s:"team",y:"Dec 2026",hd:"The platform",
+ sum:"Bootcamp graduation project, team of 3. An AI-supported threat intelligence platform for the Saudi financial, security and government sectors, designed around SAMA's cyber threat intelligence principles and built for CTI analysts, CISOs and threat hunters.",
+ prob:"Threat intelligence relevant to Saudi organisations is scattered across many feeds, reports and underground sources, and sensitive intelligence data should not leave the organisation's own server.",
+ did:["Collects from 120 connected sources and turns them into IOCs, vulnerabilities, threat-actor profiles and MITRE ATT&CK techniques, each with ready-made hunting queries for Splunk and Microsoft Sentinel","Hermes, a multi-agent AI analyst on a local model (Qwen 3.5 9B on Ollama), so intelligence data never leaves the server","A lead agent routes each question to a specialist: an Investigator that builds case files with confidence levels, a Dark Web Analyst that treats leak-site claims as claims until independently confirmed, a Network Analyst that maps relationships and hubs, and a Social Media Watcher for early signals","A Critic reviews every draft with at least two platform tools and flags unconfirmed claims, weak sources and alternative hypotheses","Guardrails: an automatic verifier checks every name and number, tool output is cleaned of prompt injection, agents read platform data only and write drafts only, and a human analyst approves every case"],
+ out:"Demoed in December 2026 as the bootcamp graduation project.",
+ tools:["Hermes Agent","Ollama","AI agents","MITRE ATT&CK","Splunk","Microsoft Sentinel"]},
 {id:"CASE-03",k:"rased",t:"RASED AI: AI-assisted Prefetch forensics",d:["DFIR","AI"],s:"done",y:"2026",
  sum:"A Python DFIR tool that parses Windows Prefetch and pairs the findings with an integrated AI agent.",
  prob:"Prefetch shows which programs ran and when, but reading it by hand across many files is slow.",
@@ -443,12 +463,35 @@ $("sk").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)re
 
 $("tl").innerHTML=TL.map(([t,h,p,hi])=>`<div class="ev${hi?" hi":""}"><time>${t}</time><h3>${h}</h3><p>${p}</p></div>`).join("");
 
+const FL={
+nabih:[["How a detection fires",[["Attack","Kali, portal abuse, PowerShell"],["Logs",["PHP portal","Sysmon","File integrity"]],["Wazuh manager","Custom decoder + 45 rules"],["Correlation","Attempt, then success, then impact"],["Alert","Dashboard · MITRE · severity",1]]],
+  ["Example: an account takeover, caught in three steps",[["Failed logins on many IDs","Rule 500513 · level 10"],["Login succeeds from same IP","Rule 500515 · level 13"],["Contact info changed","Rule 500520 · level 14",1]]]],
+scti:[["Platform data flow",[["Sources",["120 feeds & reports","Dark web collector"]],["SCTI core","Correlate · enrich"],["Outputs",["IOCs · actors · CVEs","Splunk & Sentinel queries"],1]]],
+  ["Hermes: one question, five agents",[["Analyst","Asks a question"],["Lead agent","Routes the task"],["Specialists",["Investigator","Dark web","Network","Social media"]],["Critic","Checks every claim"],["Draft","A human approves",1]]]],
+rased:[["From artifacts to a report",[["Windows artifacts",["Prefetch","Amcache","Shimcache"]],["Parsers","Run counts · last run times"],["AI agent","Correlates and adds context"],["Forensic report","Generated automatically",1]]]],
+funstealer:[["What the malware does",[["Packed loader","Stealer hidden in .gfids"],["Decrypt in memory","Never written to disk"],["Reflective load","APIs resolved by hash"],["Hidden browser","Chrome or Edge"],["Steal & send","Passwords, cookies to C2 /sync",2]]],
+  ["How I took it apart",[["Static","DIE · PEStudio · strings"],["Dynamic","ANY.RUN · Procmon"],["Memory","HollowsHunter"],["Reverse engineering","x64dbg · IDA"],["Output","IOCs · YARA · MITRE",1]]]],
+scene:[["From report to answer",[["Report","SEC-RUH-2026-0417"],["Secure","Cordon the room"],["Mark","Evidence markers"],["Collect & preserve","Collection kit"],["Investigate","Every item, every bag"],["Solved","Real receipt in a grey laptop bag",1]]]],
+sylvia:[["Examination flow",[["Evidence images","FAT16 media"],["Integrity","MD5 · SHA-1"],["Examine",["Signatures","Metadata","Hidden text","Deleted files & slack","EXIF · stego"]],["Correlate","Names, sums, dates"],["Timeline","2004 to 2022"],["Report","Facts kept apart from analysis",1]]]],
+misp:[["One pipeline, four steps, one decision",[["Orgs",["CISA produces","Mandiant private","CERT-EU receives"]],["MISP","11 events · 427 IOCs"],["TheHive","5 alerts, every 5 min"],["Cortex","6 analyzers"],["Case","DuneQuixote"],["Decision","Block the campaign",1]]]],
+insider:[["The incident",[["Insider","Plants a tampered skill"],["Wallet agent","Loads it with a false memory"],["Bent action","Agent acts on it",2]]],
+  ["The investigation",[["Two suspects",["The agent","The insider"]],["Forensics",["Dependency audit","Agent forensics","Insider forensics"]],["Attribution","Machine, or human behind it"],["Verdict","Plus hardening steps",1]]]],
+ronin:[["Following the money",[["Exploiter address","Starting point"],["Etherscan","Transactions"],["MetaSleuth","Flow graph"],["Arkham","Entity labels"],["Report","Where the funds went",1]]]],
+mobile:[["Mobile examination",[["Device image","Acquired evidence"],["Magnet AXIOM","Process & parse"],["Review","Artifacts of interest"],["Report","Word, then PDF",1]]]],
+blocker:[["How the evidence stays untouched",[["Investigator","Selects evidence files"],["Write blocker","PyQt6 app"],["Windows ACL","icacls denies writes"],["Evidence","Readable, never modified",1]]]],
+eviltwin:[["The attack",[["Fake Wi-Fi","Same name, rogue AP"],["Laptop joins","Thinks it's real"],["Password stolen","Attacker captures it"],["Login attempt","Stopped by the defenses",2]]],
+  ["The defenses",[["A · WIPS","Finds and blocks the rogue AP"],["B · WPA3","Laptop checks the certificate"],["C · RADIUS + NAC","Device certificate + MFA"],["D · SIEM + SOAR","Alert and block the account",1]]]],
+dar:[["The scam journey, then the reveal",[["Listing","Low price, verified badge"],["Request","Rental form"],["Data","Test details only"],["Code","Training verification"],["Reveal","Stop here: the red flags",1]]]]
+};
+function flow([lab,steps]){return `<div class="fl"><small>${esc(lab)}</small><div class="fr">${steps.map(([t,sub,end],i)=>`${i?'<em class="fc"></em>':""}<div class="fs${end===1?" end":end===2?" bad":""}"><i>${i+1}</i><b>${esc(t)}</b>${Array.isArray(sub)?`<ul>${sub.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:`<span>${esc(sub)}</span>`}</div>`).join("")}</div></div>`}
 const dlg=$("dlg");let cur=0;
+
 function openCase(k){const c=C.find(x=>x.k===k);if(!c)return;cur=C.indexOf(c);dlg.style.setProperty("--c",COL[c.d[0]]);
   $("did").textContent=`${c.id} · ${c.y} · ${ST[c.s]}`;$("dt").textContent=c.t;
   const md=M[c.k]||[];
+  const dg=FL[c.k]?`<div><h4>How it works</h4>${FL[c.k].map(r=>flow(r)).join("")}</div>`:"";
   const gal=md.length?`<div><div class="gal" id="gal">${md.map(m=>`<figure>${/\.(mp4|webm)$/i.test(m.src)?`<video src="${esc(m.src)}" ${m.poster?`poster="${esc(m.poster)}"`:""} controls playsinline preload="metadata"></video>`:`<img src="${esc(m.src)}" alt="${esc(m.cap||c.t)}">`}${m.cap?`<figcaption>${esc(m.cap)}</figcaption>`:""}</figure>`).join("")}</div>${md.length>1?`<div class="gn"><button data-g="-1" aria-label="Previous">‹</button><button data-g="1" aria-label="Next">›</button></div>`:""}</div>`:`<div class="dart"><b>${c.id.slice(5)}</b><span>${c.d.join(" · ")}</span></div>`;
-  $("db").innerHTML=gal+`<div><h4>Brief</h4><p>${esc(c.sum)}</p></div><div><h4>The problem</h4><p>${esc(c.prob)}</p></div><div><h4>${c.hd||"What I did"}</h4><ul>${c.did.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div><div><h4>Outcome</h4><p>${esc(c.out)}</p></div><div><h4>Tools</h4><div class="tags">${c.tools.map(x=>`<span>${esc(x)}</span>`).join("")}</div></div>`;
+  $("db").innerHTML=gal+`<div><h4>Brief</h4><p>${esc(c.sum)}</p></div><div><h4>The problem</h4><p>${esc(c.prob)}</p></div>`+dg+`<div><h4>${c.hd||"What I did"}</h4><ul>${c.did.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div><div><h4>Outcome</h4><p>${esc(c.out)}</p></div><div><h4>Tools</h4><div class="tags">${c.tools.map(x=>`<span>${esc(x)}</span>`).join("")}</div></div>`;
   if(!dlg.open)dlg.showModal();$("db").scrollTop=0}
 $("pv").addEventListener("click",()=>openCase(C[(cur-1+C.length)%C.length].k));
 $("nx").addEventListener("click",()=>openCase(C[(cur+1)%C.length].k));
@@ -484,7 +527,8 @@ EC-Council CASE .NET · NCA CyberPro+ program`,
 timeline:()=>TL.map(([t,h])=>`<span class="m">${t.padEnd(20)}</span>${h}`).join("\n"),
 contact:()=>`GitHub   <a href="https://github.com/Vvi89" target="_blank" rel="noopener">github.com/Vvi89</a>
 LinkedIn <a href="https://www.linkedin.com/in/mai-al-hadi-b674a1284/" target="_blank" rel="noopener">linkedin.com/in/mai-al-hadi-b674a1284</a>
-Or scroll to the contact section.`,
+Email    mai.9alsubaie@gmail.com
+CV       <a href="https://vvi89.github.io/Mai_Al-Hadi_CV.pdf" target="_blank" rel="noopener">Download CV (PDF)</a>`,
 "sudo hire mai":()=>`<span class="m">[sudo] checking credentials...</span>
 <span class="k">✔</span> 45 Wazuh rules verified
 <span class="k">✔</span> ${C.length} case files closed or active
