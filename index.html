@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mai Al-Hadi portfolio</title>
+<meta name="claude:search" content="An interactive cybersecurity portfolio styled as a digital forensics case board. Visitors type commands into a working terminal, filter case files by domain, open each case for details, and browse skills, certifications and a career timeline. Dark charcoal look with evidence-red accents, like a DFIR investigator's console.">
+<link rel="preconnect" href="https://fonts.googleapis.com" target="_blank" rel="noopener">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600;700&display=swap" target="_blank" rel="noopener" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#111315;--bg2:#181b1f;--card:#1d2126;--line:#2c3239;--ink:#eceef0;--mute:#9aa4ad;--red:#e0464f;--steel:#7fa6c4;--dfir:#ff5a63;--det:#2fd4c0;--mal:#ff9f43;--cti:#a78bfa;--ai:#c7f464;--net:#5aa9ff;--aw:#f472b6;--mono:"IBM Plex Mono",ui-monospace,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.05;margin:0;color:var(--ink)}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:10px}
+a{color:var(--steel)}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.lead{color:var(--mute);max-width:62ch;margin:0 0 28px}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--steel);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<style>
+#boot{position:fixed;inset:0;z-index:50;background:#08090b;display:grid;place-items:center;transition:opacity .45s}
+#boot.off{opacity:0;pointer-events:none}
+#boot pre{font:15px/1.8 var(--mono);color:var(--mute);margin:0;padding:24px;white-space:pre-wrap;max-width:620px;width:100%}
+#boot .ok{color:var(--ai)}#boot .hd{color:var(--det)}
+#boot small{position:absolute;bottom:24px;color:#5b636b;font:13px var(--mono)}
+</style>
+<div id="boot" aria-hidden="true" hidden><pre id="bootx"></pre><small>click or press any key to skip</small></div>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:rgb(17 19 21/.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:18px;padding:12px max(5vw,16px);flex-wrap:wrap}
+nav b{font-weight:700;margin-inline-end:auto}
+nav b span{color:var(--red)}
+nav a{color:var(--mute);text-decoration:none;font-size:15px;padding:8px 0}
+nav a:hover{color:var(--ink)}
+#clues{font:600 13px var(--mono);color:var(--ai);border:1px solid rgb(199 244 100/.35);padding:6px 10px;border-radius:999px;white-space:nowrap}
+#clues.pop{animation:pop .5s}@keyframes pop{40%{transform:scale(1.25);background:rgb(199 244 100/.18)}}
+</style>
+<nav><div class="wrap"><b>Mai Al-Hadi<span>.</span></b><a href="#cases">Cases</a><a href="#skills">Skills</a><a href="#timeline">Timeline</a><a href="#contact">Contact</a><span id="clues" title="Explore the site to find all clues">Clues <b>0</b>/5</span></div></nav>
+
+<style>
+.hero{position:relative;overflow:hidden;background:radial-gradient(60% 70% at 80% 30%,rgb(167 139 250/.16) 0,transparent 60%),radial-gradient(50% 60% at 10% 90%,rgb(47 212 192/.12) 0,transparent 60%),var(--bg);border-bottom:1px solid var(--line)}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgb(255 255 255/.035) 1px,transparent 1px),linear-gradient(90deg,rgb(255 255 255/.035) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(80% 80% at 50% 40%,#000 30%,transparent 80%);pointer-events:none}
+.hero .wrap{position:relative}
+#net{position:absolute;inset:0;width:100%;height:100%;opacity:.85}
+.role b{color:var(--ink);font-weight:600;border-inline-end:2px solid var(--red);padding-inline-end:3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{border-color:transparent}}
+.hero h1 .hl{background:linear-gradient(90deg,var(--det),var(--cti));-webkit-background-clip:text;background-clip:text;color:transparent}
+.term{position:relative}
+.term::after{content:"";position:absolute;inset:-1px;border-radius:12px;padding:1px;background:linear-gradient(135deg,var(--det),transparent 40%,transparent 60%,var(--cti));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(38px,5.5vw,56px);margin:10px 0 16px}
+.role{color:var(--red);font-weight:600;font-size:18px}
+.hero p{color:var(--mute);max-width:52ch}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--line);color:var(--ink);text-decoration:none;background:var(--card)}
+.btn.p{background:var(--red);border-color:var(--red);color:#fff;font-weight:600}
+.term{background:#0b0d0f;border:1px solid var(--line);border-radius:12px;box-shadow:0 30px 60px -20px #000;overflow:hidden;font:14px/1.6 var(--mono)}
+.bar{display:flex;align-items:center;gap:7px;padding:10px 14px;background:#16191c;border-bottom:1px solid var(--line);color:var(--mute);font-size:13px}
+.bar i{width:11px;height:11px;border-radius:50%;background:#3a4047}.bar i:first-child{background:var(--red)}
+.bar span{margin-inline-start:8px}
+#out{height:min(380px,52vh);overflow-y:auto;padding:14px 16px 4px;white-space:pre-wrap;word-break:break-word}
+#out .c{color:var(--ink)}#out .k{color:var(--steel)}#out .r{color:var(--red)}#out .m{color:var(--mute)}
+#out button{background:none;border:0;padding:0;color:var(--steel);text-decoration:underline;font:inherit}
+.in{display:flex;align-items:center;gap:8px;padding:10px 16px 14px}
+.in label{color:var(--red);white-space:nowrap}
+#cmd{flex:1;background:transparent;border:0;color:var(--ink);font:16px var(--mono);outline:none;min-height:36px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;padding:0 16px 14px}
+.chips button{background:#171a1e;border:1px solid var(--line);color:var(--mute);border-radius:6px;padding:6px 10px;font:13px var(--mono);min-height:36px}
+.chips button:hover{color:var(--ink);border-color:var(--steel)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}}
+</style>
+<header class="hero band"><canvas id="net" aria-hidden="true"></canvas><div class="wrap">
+  <div>
+    <span class="role">&gt; <b id="rot">DFIR Analyst</b></span>
+    <h1>I investigate what happened, then build the rules <span class="hl">so it doesn't happen quietly again.</span></h1>
+    <p>Cybersecurity graduate (IT, Taif University, honors) who completed Digital Forensics &amp; Incident Response training at Tuwaiq Academy. I work across Windows, memory and mobile forensics, Wazuh detection engineering, CTI, and the new field of AI agent forensics.</p>
+    <div class="ctas"><a class="btn p" href="#cases">Open case files</a><a class="btn" href="https://github.com/Vvi89" target="_blank" rel="noopener">GitHub</a><a class="btn" href="https://www.linkedin.com/in/mai-al-hadi-b674a1284/" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="#contact">Contact</a></div>
+  </div>
+  <div class="term" aria-label="Interactive terminal">
+    <div class="bar"><i></i><i></i><i></i><span>mai@dfir-lab: ~/portfolio</span></div>
+    <div id="out" aria-live="polite"></div>
+    <form class="in" id="tform"><label for="cmd">mai@dfir:~$</label><input id="cmd" autocomplete="off" spellcheck="false" placeholder="type help"></form>
+    <div class="chips"><button data-c="whoami">whoami</button><button data-c="ls cases">ls cases</button><button data-c="cat skills">cat skills</button><button data-c="certs">certs</button><button data-c="sudo hire mai">sudo hire mai</button></div>
+  </div>
+</div></header>
+
+<style>
+.stats{background:var(--bg2);border-bottom:1px solid var(--line)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.stat b{display:block;font-size:clamp(34px,4.5vw,52px);line-height:1;color:var(--ink)}
+.stat b em{font-style:normal;color:var(--c)}
+.stat{border-inline-start:3px solid var(--c);padding-inline-start:16px}
+.stat b{color:var(--c)}
+.stat span{color:var(--mute);font-size:15px}
+@media(max-width:700px){.stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="stats band" aria-label="Highlights"><div class="wrap">
+  <div class="stat" style="--c:var(--det)"><b data-n="45">45<em>+</em></b><span>custom Wazuh rules built and verified live</span></div>
+  <div class="stat" style="--c:var(--dfir)"><b data-n="23">23</b><span>detection use cases for one gov e-services platform</span></div>
+  <div class="stat" style="--c:var(--cti)"><b data-n="4">4</b><span>CompTIA &amp; EC-Council certifications</span></div>
+  <div class="stat" style="--c:var(--ai)"><b data-n="2">2</b><span>awards: Tuwaiq detection engineering, WDS 2026 SOC simulation</span></div>
+</div></section>
+
+<style>
+#map-s{background:var(--bg2);border-bottom:1px solid var(--line)}
+#map-s .wrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,5fr);gap:clamp(20px,4vw,48px);align-items:center}
+#map{width:100%;height:auto;display:block}
+#map .edge{stroke-dasharray:4 7;animation:flow 1.6s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-22}}
+#map .dn{cursor:pointer}
+#map .dn circle.ring{transition:r .2s}
+#map .dn:hover circle.ring,#map .dn:focus circle.ring{r:62}
+#map .cd{cursor:pointer;transition:r .15s}
+#map .cd:hover{r:11}
+#map text{font-family:"IBM Plex Sans",sans-serif;pointer-events:none}
+#map .core{animation:pulse 2.6s ease-in-out infinite;transform-origin:500px 300px}
+@keyframes pulse{50%{transform:scale(1.06)}}
+#mapinfo{min-height:96px;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--mute);font-size:15px}
+#mapinfo b{color:var(--ink);display:block;font-size:17px;margin-bottom:4px}
+@media(max-width:860px){#map-s .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band" id="map-s"><div class="wrap">
+  <div>
+    <h2>Investigation map</h2>
+    <p class="lead">Every dot is a case file, grouped by the field it belongs to. Hover a dot to see it, click to open it, or click a field to filter the case files.</p>
+    <div id="mapinfo" aria-live="polite"><b id="mc"></b>Pick a dot to start.</div>
+  </div>
+  <svg id="map" viewBox="0 0 1000 600" role="img" aria-label="Map of case files by field"></svg>
+</div></section>
+
+<style>
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.filters button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--mute)}
+.filters button i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--t,var(--ink));margin-inline-end:8px}
+.filters button[aria-pressed=true]{background:var(--t,var(--ink));color:#111315;border-color:var(--t,var(--ink));font-weight:600}
+.filters button[aria-pressed=true] i{background:#111315}
+#active{color:var(--mute);font-size:15px;margin:-8px 0 18px;min-height:24px}
+#active button{background:none;border:0;color:var(--red);text-decoration:underline;padding:0 4px}
+#cases{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:18px}
+.case{position:relative;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:4px 12px 12px 12px;padding:22px 20px 20px;color:var(--ink);display:flex;flex-direction:column;gap:10px;transition:transform .15s,border-color .15s}
+.case::before{content:"";position:absolute;top:-11px;left:-1px;width:42%;height:12px;background:var(--c,var(--card));border-radius:6px 10px 0 0}
+.case{box-shadow:inset 0 0 0 0 var(--c)}
+.case:hover{box-shadow:0 18px 40px -18px var(--c)}
+.case:hover{border-color:var(--c,var(--steel))}
+.case{transform:perspective(900px) rotateX(var(--rx,0)) rotateY(var(--ry,0)) translateY(var(--ty,0));transition:transform .2s,border-color .15s,box-shadow .2s}
+.case:hover{--ty:-4px}
+.case::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--c) 22%,transparent),transparent 70%);opacity:0;transition:opacity .2s}
+.case:hover::after{opacity:1}
+.case .id{font:13px var(--mono);color:var(--mute);display:flex;justify-content:space-between;gap:8px}
+.case h3{font-size:20px;line-height:1.2}
+.case p{margin:0;color:var(--mute);font-size:15px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.tags span{font-size:13px;padding:3px 9px;border-radius:5px;background:color-mix(in srgb,var(--t,#8892a0) 18%,transparent);color:var(--t,var(--ink));font-weight:600}
+.st{font-size:13px;font-weight:600}
+.st.done{color:#8fd0a8}.st.wip{color:var(--steel)}.st.team{color:#e8b4b8}
+</style>
+<section class="band" id="case-files"><div class="wrap">
+  <h2 id="cases-h">Case files</h2>
+  <p class="lead">Every project as an investigation: the problem, what I did, the tools, and what came out of it. Open any file for the full record.</p>
+  <div class="filters" id="filters" role="group" aria-label="Filter by domain"></div>
+  <div id="active"></div>
+  <div id="cases"></div>
+</div></section>
+
+<style>
+#game-s{background:linear-gradient(160deg,#14121f 0,#111315 60%);border-block:1px solid var(--line)}
+#game-s .wrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:clamp(24px,4vw,56px);align-items:start}
+.log{background:#0b0d0f;border:1px solid var(--line);border-radius:12px;overflow:hidden;font:14px/1.5 var(--mono)}
+.log .lh{padding:10px 14px;background:#16191c;border-bottom:1px solid var(--line);color:var(--mute);font-size:13px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.log button{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;width:100%;text-align:start;background:none;border:0;border-bottom:1px solid #1a1e22;color:#c9d1d9;padding:11px 14px;font:inherit;min-height:44px}
+.log button:hover{background:#13171b}
+.log button span:first-child{color:#5b636b}
+.log button[aria-pressed=true]{background:rgb(255 90 99/.12);color:#fff;box-shadow:inset 3px 0 var(--dfir)}
+.log button.hit{background:rgb(199 244 100/.12);box-shadow:inset 3px 0 var(--ai)}
+.log button.miss{background:rgb(255 159 67/.12);box-shadow:inset 3px 0 var(--mal)}
+.log button.lost{box-shadow:inset 3px 0 var(--dfir)}
+.gctl{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.gctl button{min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600}
+.gctl #gsub{background:var(--dfir);border-color:var(--dfir);color:#fff}
+#gout{margin-top:16px;min-height:24px;color:var(--mute)}
+#gout b{color:var(--ink)}
+#gout ul{margin:8px 0 0;padding-inline-start:18px}
+.gnote{font-size:13px;color:#6b737b;margin-top:10px}
+@media(max-width:860px){#game-s .wrap{grid-template-columns:1fr}}
+.cf{position:fixed;top:-10px;width:9px;height:14px;z-index:60;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+#toast{position:fixed;inset-inline-end:16px;bottom:16px;z-index:40;display:grid;gap:8px;max-width:min(340px,calc(100% - 32px))}
+#toast div{background:#1d2126;border:1px solid rgb(199 244 100/.4);border-radius:12px;padding:12px 14px;box-shadow:0 20px 40px -12px #000;font-size:15px;animation:tin .35s ease-out}
+#toast div b{display:block;color:var(--ai);font:600 13px var(--mono);margin-bottom:2px}
+@keyframes tin{from{transform:translateY(20px);opacity:0}}
+</style>
+<section class="band" id="game-s"><div class="wrap">
+  <div id="game">
+    <h2>Spot the attack</h2>
+    <p class="lead">This is a host's log from a busy morning. Three lines are an attacker. Click the lines you think are malicious, then close the case. Each attack is one my Wazuh rules catch.</p>
+    <p class="gnote">Simulated log, written for this challenge.</p>
+  </div>
+  <div>
+    <div class="log"><div class="lh"><span>WIN-HR01 · security log</span><span id="gsel">0 selected</span></div><div id="glog"></div></div>
+    <div class="gctl"><button id="gsub">Close the case</button><button id="grst">Reset</button></div>
+    <div id="gout" aria-live="polite"></div>
+  </div>
+</div></section>
+
+<style>
+#skills-s{background:var(--bg2);border-block:1px solid var(--line)}
+.sk{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:26px}
+.sk h3{font-size:18px;margin-bottom:12px}
+.sk div div{display:flex;flex-wrap:wrap;gap:8px}
+.sk button{min-height:40px;padding:0 13px;border-radius:7px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:15px}
+.sk button:hover,.sk button[aria-pressed=true]{border-color:var(--red);color:#fff;background:#3a1d20}
+</style>
+<section class="band" id="skills-s"><div class="wrap" id="skills">
+  <h2>Toolkit</h2>
+  <p class="lead">Click a skill to see the case files where I used it.</p>
+  <div class="sk" id="sk"></div>
+</div></section>
+
+<style>
+.tl{position:relative;display:grid;gap:22px;padding-inline-start:30px}
+.tl::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.ev{position:relative}
+.ev::before{content:"";position:absolute;left:-28px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--steel)}
+.ev.hi::before{border-color:var(--ai);background:var(--ai);box-shadow:0 0 0 6px rgb(199 244 100/.15)}
+.ev time{font:13px var(--mono);color:var(--mute)}
+.ev h3{font-size:19px;margin:3px 0 4px;line-height:1.25}
+.ev p{margin:0;color:var(--mute);font-size:15px;max-width:70ch}
+.two{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:clamp(28px,5vw,64px)}
+.cert{display:grid;gap:12px}
+.cert div{display:flex;justify-content:space-between;gap:12px;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.cert b{font-weight:600}.cert span{color:var(--mute);font-size:14px;text-align:end}
+@media(max-width:820px){.two{grid-template-columns:1fr}}
+</style>
+<section class="band" id="timeline"><div class="wrap two">
+  <div>
+    <h2>Timeline</h2>
+    <p class="lead">From IT graduate to DFIR.</p>
+    <div class="tl" id="tl"></div>
+  </div>
+  <div>
+    <h2>Certifications</h2>
+    <p class="lead">Verified credentials.</p>
+    <div class="cert">
+      <div><b>CompTIA CySA+</b><span>Cybersecurity Analyst</span></div>
+      <div><b>CompTIA Security+</b><span>Security fundamentals</span></div>
+      <div><b>CompTIA Network+</b><span>Networking</span></div>
+      <div><b>EC-Council CASE .NET</b><span>Secure application engineering</span></div>
+      <div><b>NCA CyberPro+</b><span>Program, Oct 2025 – May 2026</span></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+#contact{background:var(--red);color:#fff}
+#contact h2{color:#fff;font-size:clamp(32px,5vw,52px)}
+#contact p{max-width:56ch;margin:0 0 24px;color:#fff}
+.cl{display:flex;gap:12px;flex-wrap:wrap}
+.cl a,.cl span{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:8px;background:#111315;color:#fff;text-decoration:none;font-weight:600}
+.cl span{background:transparent;border:2px dashed rgb(255 255 255/.6);font-weight:400}
+footer{padding:22px max(5vw,16px);color:var(--mute);font-size:14px;text-align:center}
+</style>
+<section class="band" id="contact"><div class="wrap">
+  <h2>Open to DFIR and SOC roles.</h2>
+  <p>I want to start in a hands-on technical role where I can learn fast and work hard. If you have a case, I'd like to hear about it.</p>
+  <div class="cl"><a href="https://github.com/Vvi89" target="_blank" rel="noopener">github.com/Vvi89</a><a href="https://www.linkedin.com/in/mai-al-hadi-b674a1284/" target="_blank" rel="noopener">LinkedIn</a><span>Email address</span><span>CV (PDF)</span></div>
+</div></section>
+<footer>Mai Al-Hadi · Riyadh, Saudi Arabia</footer>
+
+<style>
+dialog{width:min(760px,calc(100% - 24px));max-height:88vh;background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:0}
+dialog::backdrop{background:rgb(0 0 0/.65)}
+.dh{display:flex;justify-content:space-between;gap:12px;align-items:start;padding:22px 24px 14px;border-bottom:1px solid var(--line)}
+.dh h3{font-size:clamp(22px,3vw,30px);line-height:1.15;margin-top:6px}
+.dh small{font:13px var(--mono);color:var(--mute)}
+.dnav{display:flex;gap:8px}.dnav button{min-width:44px;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px}
+.dh{border-top:4px solid var(--c,var(--red));border-radius:14px 14px 0 0}
+#x{min-width:44px;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px}
+.db{padding:18px 24px 26px;display:grid;gap:18px}
+.db h4{margin:0 0 6px;font-size:14px;color:var(--red)}
+.db p,.db ul{margin:0;color:var(--ink)}
+.db ul{padding-inline-start:20px}.db li{margin-bottom:4px}
+.gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.gal figure{flex:0 0 100%;margin:0;scroll-snap-align:start}
+.gal img,.gal video{width:100%;max-height:52vh;object-fit:contain;background:#0b0d0f;border:1px solid var(--line);border-radius:10px;display:block}
+.gal figcaption{font-size:14px;color:var(--mute);margin-top:6px}
+.gn{display:flex;gap:8px;justify-content:flex-end}
+.gn button{min-width:44px;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.dart{position:relative;aspect-ratio:16/6;border-radius:10px;overflow:hidden;background:radial-gradient(120% 90% at 100% 0,color-mix(in srgb,var(--c) 40%,transparent),transparent 60%),repeating-linear-gradient(45deg,rgb(255 255 255/.03) 0 2px,transparent 2px 14px),#14171a}
+.dart b{position:absolute;inset-inline-end:20px;bottom:-12px;font:700 clamp(80px,14vw,130px)/1 "IBM Plex Mono",monospace;color:var(--c);opacity:.5}
+.dart span{position:absolute;inset-inline-start:20px;top:16px;font:600 14px var(--mono);color:var(--c)}
+.ph{display:grid;place-items:center;aspect-ratio:16/7;border:2px dashed var(--line);border-radius:10px;color:var(--mute);font:14px var(--mono);text-align:center;padding:12px}
+.case .th{margin:-22px -20px 4px;aspect-ratio:16/9;overflow:hidden;border-radius:4px 12px 0 0;background:#0b0d0f}
+.case .th img{width:100%;height:100%;object-fit:cover;display:block}
+.case .th.art{position:relative;display:block;background:radial-gradient(120% 90% at 100% 0,color-mix(in srgb,var(--c) 40%,transparent),transparent 60%),repeating-linear-gradient(45deg,rgb(255 255 255/.03) 0 2px,transparent 2px 14px),#14171a}
+.case .th.art b{position:absolute;inset-inline-end:16px;bottom:-8px;font:700 84px/1 "IBM Plex Mono",monospace;color:var(--c);opacity:.5}
+.case .th.art em{position:absolute;inset-inline-start:16px;top:14px;font:600 13px var(--mono);color:var(--c);font-style:normal}
+.case .th span{display:grid;place-items:center;height:100%;color:var(--mute);font:13px var(--mono)}
+</style>
+<div id="toast" aria-live="polite"></div>
+<dialog id="dlg" aria-labelledby="dt"><div class="dh"><div><small id="did"></small><h3 id="dt"></h3></div><div class="dnav"><button id="pv" aria-label="Previous case">‹</button><button id="nx" aria-label="Next case">›</button><button id="x" aria-label="Close">×</button></div></div><div class="db" id="db"></div></dialog>
+
+<script>
+{
+const C=[
+{id:"CASE-01",k:"nabih",t:"Detection library for a gov e-services platform",d:["Detection"],s:"done",y:"Nov 2026",
+ sum:"A library of custom Wazuh detections for «Nabih», a fictional citizen e-services platform modelled on national portals.",
+ prob:"Generic SIEM rules miss attacks that are specific to a citizen portal: account takeover, abuse of e-services, and attacker activity on the servers behind it.",
+ did:["Built 23 use cases and 45 behaviour-based rules covering 15 MITRE ATT&CK techniques, each verified live","Monitored three environments: the PHP citizen portal, Windows endpoints with Sysmon, and a Kali attacker","Wrote correlation rules that confirm success, not just attempts: credential stuffing that worked, MFA bypass, account takeover, SQLi auth bypass","Built a mini PHP citizen portal with its own logs and wrote a custom decoder for them","Added a correlation rule that confirms ransomware from multiple signals","Built a custom Wazuh dashboard with MITRE ATT&CK, severity and rule-hit panels","Wrote a 38-page report and a presentation, and ran cases live for evaluation"],
+ out:"Earned Tuwaiq Academy's Cyber Detection Engineering Excellence Award.",
+ tools:["Wazuh","Sysmon","Custom decoders","MITRE ATT&CK","Apache","Kali Linux"]},
+{id:"CASE-02",k:"scti",t:"SCTI: a Saudi cyber threat intelligence platform",d:["CTI","AI"],s:"team",y:"Dec 2026",hd:"The platform",
+ sum:"A team-built CTI platform focused on threats to Saudi Arabia, with an AI agent layer that runs on local models.",
+ prob:"Threat intelligence for the region is scattered across many sources, and sensitive investigation data should not leave the analyst's environment.",
+ did:["Hermes Agent as the platform's AI layer, with five agents: one investigates, one reviews its work, and three monitor the dark web, social media and network analysis","Local-first: the model runs on the platform's own server through LM Studio, so no data leaves it","Next: a RAG feature over the platform's intelligence, and real dark-web collection"],
+ out:"Demoed in December 2026. Active development.",
+ tools:["Hermes Agent","LM Studio","RAG","AI agents","Threat reports"]},
+{id:"CASE-03",k:"rased",t:"RASED AI: AI-assisted Prefetch forensics",d:["DFIR","AI"],s:"done",y:"2026",
+ sum:"A Python DFIR tool that parses Windows Prefetch and pairs the findings with an integrated AI agent.",
+ prob:"Prefetch shows which programs ran and when, but reading it by hand across many files is slow.",
+ did:["Built the Prefetch analysis in Python","Integrated an AI agent to help the investigator interpret findings"],
+ out:"Complete. Public release on GitHub coming soon.",
+ tools:["Python","Windows Prefetch","AI agents"]},
+{id:"CASE-04",k:"funstealer",t:"FunStealer: full malware analysis",d:["Malware"],s:"done",y:"Nov 2026",
+ sum:"End-to-end analysis of a fresh FunStealer info-stealer from MalwareBazaar, from packed loader to stolen browser data and C2.",
+ prob:"Understand what an info-stealer does on a host, and turn that into something defenders can detect and clean up.",
+ did:["Found a crypter-packed loader hiding the encrypted stealer in a .gfids section, with renamed sections, a forged build date and lowered entropy","Showed it reflectively loads the payload in memory, resolves APIs by hash and wipes its traces","Pulled the payload from memory with HollowsHunter and reverse engineered the loader in x64dbg and the payload in IDA","Traced theft of passwords and cookies through hidden Chrome and Edge processes, and C2 traffic over HTTP /sync","Mapped 24 MITRE ATT&CK techniques, wrote two YARA rules (loader and payload), IoCs and remediation"],
+ out:"92-page final report and presentation at Tuwaiq Academy.",
+ tools:["Static analysis","Dynamic analysis","Reverse engineering","IDA","x64dbg","YARA","MITRE ATT&CK","ANY.RUN","Wireshark","PE analysis"]},
+{id:"CASE-05",k:"scene",t:"Crime scene: the exhibition prep room case",d:["DFIR"],s:"team",y:"Dec 2026",
+ sum:"A staged case at a Tuwaiq Academy event: an unexplained death on the morning an exhibition opens. Our team worked as the evidence collection officers, and we solved it.",
+ prob:"The exhibition's equipment officer is found dead in the prep room before opening, cause unknown, with no clear sign of what happened. The evidence has to be secured, collected and preserved before anyone can say what it shows.",
+ did:["Read the incident report (SEC-RUH-2026-0417) and the immediate actions: opening postponed, scene cordoned, entry and exit log pulled","Secured the scene and marked every item of evidence in place","Collected and preserved the evidence with the collection kit","Searched beyond the obvious: the answer was the real receipt, hidden in a grey laptop bag under the desk"],
+ out:"Case solved. The real receipt in the laptop bag held the truth of what happened.",
+ tools:["Evidence collection","Evidence preservation","Crime scene"]},
+{id:"CASE-06",k:"sylvia",t:"The Sylvia case: a death investigation",d:["DFIR"],s:"team",y:"Oct 2026",
+ sum:"A training case on a mysterious death: examining seized storage images to see what the digital evidence can and can't say.",
+ prob:"A death with no signs of violence or break-in. Investigators need to know whether the digital evidence supports any hypothesis, without going beyond it.",
+ did:["Hashed the evidence and examined FAT16 forensic images in FTK Imager","Checked file signatures against extensions, matched renamed files bit-for-bit with SHA-256","Recovered hidden content: white-on-white text and covert messages inside documents","Compared document metadata across versions: authors, software and edit counts","Examined deleted files, file slack and EXIF data, and tested images for steganography","Built a timeline and kept proven facts separate from analytical conclusions"],
+ out:"Full case report with findings, analysis and timeline, written with Aryam Almutairi.",
+ tools:["FTK Imager","Metadata analysis","File slack","Steganography","SHA-256","Timeline analysis"]},
+{id:"CASE-07",k:"misp",t:"CTI pipeline: MISP, TheHive and Cortex",d:["CTI"],s:"team",y:"Nov 2026",
+ sum:"One pipeline, four steps, one decision: real APT intelligence shared between organisations, turned into alerts, enriched, investigated, and blocked.",
+ prob:"Intelligence only matters if it reaches the right team, becomes a case, and ends in a decision. Sharing also has to be selective: not every organisation should see everything.",
+ did:["Modelled three organisations with different jobs: CISA produces and shares, Mandiant keeps its events private, CERT-EU receives and investigates","Set up 12 users across 4 roles (Org Admin, admin, Analyst, Publisher) and proved selective sharing with a sharing group","Loaded 11 MISP events with 427 real IOCs from five APT campaigns, including MuddyWater, OilRig, DuneQuixote, Fox Kitten and Mint Sandstorm","Pulled MISP events into TheHive as alerts every 5 minutes, and connected 6 Cortex analyzers: VirusTotal, AbuseIPDB, OTX, MISP, Hybrid Analysis, MalwareBazaar","Tested the analyzers on a live IP: 4 successes and 1 expected failure","Opened the DuneQuixote alert as a case, analyzed its 56 observables, and mapped it to MITRE ATT&CK"],
+ out:"Decision: block the DuneQuixote campaign. My part: Cortex and TheHive setup and linking, and presenting the analysis, the case and the decision.",
+ tools:["MISP","TheHive","Cortex","VirusTotal","AbuseIPDB","MITRE ATT&CK"]},
+{id:"CASE-08",k:"insider",t:"Black Box: the insider and the poisoned agent",d:["AI","DFIR"],s:"team",y:"Dec 2026",hd:"The project",
+ sum:"An AI agent forensics project: a crypto company's wallet-operations agent does something it shouldn't, and the investigation has to prove whether the machine or a person behind it is to blame.",
+ prob:"When an AI agent does something harmful, was it the agent, or a person behind it?",
+ did:["The scenario: an insider plants a tampered skill and a false memory in a Hermes agent, and the agent carries out a bent action","The investigation covers both suspects, the agent and the insider, through dependency auditing, agent forensics and insider forensics","The output is a reusable agent autopsy and attribution method, an evidence package, and a verdict with hardening steps","Built safely: isolated VMs, testnet only, canary wallets and a harmless stand-in skill"],
+ out:"In progress with a team of five.",
+ tools:["Hermes Agent","AI agents","Insider forensics"]},
+{id:"CASE-09",k:"ronin",t:"Tracing the Ronin Bridge exploiter",d:["CTI","DFIR"],s:"done",y:"2026",
+ sum:"Following stolen funds on-chain from the Ronin Bridge exploiter address.",
+ prob:"Follow the money after a major crypto heist.",
+ did:["Traced transactions across explorers and graph tools","Documented the flow with screenshots for the report"],
+ out:"Cryptocurrency investigation task at Tuwaiq Academy.",
+ tools:["Etherscan","MetaSleuth","Arkham"]},
+{id:"CASE-10",k:"mobile",t:"Mobile forensics with Magnet AXIOM",d:["DFIR"],s:"done",y:"2026",
+ sum:"Acquisition review and analysis of a mobile device image.",
+ prob:"Recover and present evidence from a phone in a form that holds up in a report.",
+ did:["Analyzed the device image in Magnet AXIOM","Wrote the final forensic report"],
+ out:"Final mobile forensics task at Tuwaiq Academy.",
+ tools:["Magnet AXIOM","Mobile forensics"]},
+{id:"CASE-11",k:"blocker",t:"File-level software write blocker",d:["DFIR"],s:"wip",y:"2026",
+ sum:"A desktop write blocker that protects evidence files from being changed during examination.",
+ prob:"Evidence must not change while it is examined.",
+ did:["Adapted an open-source USB write blocker to work at file level","Built the interface in PyQt6","Enforced protection with Windows ACLs through icacls"],
+ out:"Built. Protection testing in progress.",
+ tools:["Python","PyQt6","Windows ACL","icacls"]},
+{id:"CASE-12",k:"eviltwin",t:"Defending against Evil Twin attacks",d:["Network"],s:"done",y:"Nov 2026",
+ sum:"A network design built to defend against rogue access points and Wi-Fi man-in-the-middle attacks.",
+ prob:"An attacker sets up a fake Wi-Fi network to intercept users' traffic.",
+ did:["Mapped the attack: a fake Wi-Fi with the company's name, a laptop joins it, the password is stolen and reused","WIPS detects and blocks the rogue access point","WPA3 with certificate checks so laptops refuse the fake network","RADIUS and NAC requiring a device certificate plus MFA, so a stolen password is useless","Unknown devices land on an internet-only guest VLAN","Logs flow to a SIEM and SOAR that alert and block the account"],
+ out:"A layered defense where every step of the attack is stopped by a different control.",
+ tools:["Wi-Fi security","Network design","WPA3","RADIUS","NAC","SIEM"]},
+{id:"CASE-13",k:"dar",t:"DAR: real-estate rental scam simulation",d:["Awareness"],s:"done",y:"Oct 2026",
+ sum:"A fictional rental listing site, run only on localhost, that walks people through a realistic rental scam and then reveals it.",
+ prob:"People hunting for an apartment are lured by convincing fake listings that push them to hand over data and pay rent before checking anything.",
+ did:["Built a five-step scam journey: an attractive listing, a rental request, test data, a training verification code, then the reveal","Used real scam tactics on purpose: a below-market price, a verified-advertiser badge, urgency, and requests for data before any trusted contract","Built an awareness page that explains what was shared, an interactive red-flags review, and a final quiz","Kept it safe: test data only, no real payment, no indexing, and a PHP backend that logs only simulation fields locally"],
+ out:"Awareness project, run only in a local lab.",
+ tools:["HTML","CSS","JavaScript","PHP","XAMPP","Social engineering"]}
+];
+const SK=[
+["Digital forensics",["Evidence collection","FTK Imager","Metadata analysis","Windows forensics","Memory forensics","Mobile forensics","Drone forensics","Magnet AXIOM","Windows Prefetch"]],
+["Detection & SOC",["Wazuh","Sysmon","Active response","MITRE ATT&CK"]],
+["Malware analysis",["Static analysis","Dynamic analysis","Reverse engineering","IDA","x64dbg","YARA","PE analysis"]],
+["Threat intelligence",["MISP","TheHive","Cortex","VirusTotal","AbuseIPDB","Threat reports","Etherscan","Arkham"]],
+["AI & engineering",["Python","AI agents","Hermes Agent","PyQt6"]]
+];
+const TL=[
+["2020 – 2025","BS in Information Technology","Taif University, College of Computer and Information Sciences. Graduated with honors.",0],
+["Oct 2025 – May 2026","NCA CyberPro+ program","SOC simulations, Riyadh.",0],
+["2026","SOC simulation win at World Defense Show","My team won the SOC simulation competition.",1],
+["Oct – Dec 2026","DFIR training, Tuwaiq Academy","Windows, memory, mobile and drone forensics, CTI, malware analysis, AI agent forensics.",0],
+["Nov 2026","Cyber Detection Engineering Excellence Award","Tuwaiq Academy, for the 23-use-case Wazuh detection library.",1]
+];
+/* Media per case: put files in media/ and list them here.
+   {src:"media/nabih-dashboard.png",cap:"Custom Wazuh dashboard"}  or  {src:"media/demo.mp4",cap:"Live demo",poster:"media/demo.jpg"} */
+const M={
+nabih:[{src:"media/nabih-dashboard-live.jpg",cap:"Live Wazuh dashboard: MITRE donut, severity and rule hits"},{src:"media/nabih-award.jpg",cap:"Cyber Detection Engineering Excellence Award, Tuwaiq Academy"},{src:"media/nabih-award-box.jpg",cap:"The award"},{src:"media/nabih-cover.jpg",cap:"Nabih final report cover"},{src:"media/nabih-overview.jpg",cap:"45 rules, 23 attack cases, 15 MITRE techniques, 3 environments"},{src:"media/nabih-rule.jpg",cap:"Rule 500513: credential stuffing, with the portal and alert"},{src:"media/nabih-mitre.jpg",cap:"MITRE ATT&CK tactic coverage"}],
+scti:[{src:"media/scti-v-hermes.jpg",cap:"From the SCTI film: a local AI brain, five agents behind it"},{src:"media/scti-v-title.jpg",cap:"From the SCTI film: the Saudi Cyber Threat Intelligence project"},{src:"media/scti-v-vuln.jpg",cap:"From the SCTI film: one unpatched system is all it takes"},{src:"media/scti-v-saudi.jpg",cap:"From the SCTI film: built by Saudi minds"},{src:"media/scti-logo.jpg",cap:"SCTI demo booth"},{src:"media/scti-demo.jpg",cap:"Live platform demo"}],
+funstealer:[{src:"media/funstealer-cover.jpg",cap:"Final report: 92 pages"},{src:"media/funstealer-ida.jpg",cap:"IDA: payload analysis and dynamic API resolution"},{src:"media/funstealer-memory.jpg",cap:"HollowsHunter: payload pulled from memory"},{src:"media/funstealer-network.jpg",cap:"FakeNet-NG and Wireshark: C2 beaconing"},{src:"media/funstealer-mitre.jpg",cap:"MITRE ATT&CK mapping"},{src:"media/funstealer-yara.jpg",cap:"YARA rules for the loader and the payload"}],
+scene:[{src:"media/scene-markers.jpg",cap:"The scene secured, with evidence markers in place"},{src:"media/scene-desk.jpg",cap:"Evidence marked on the desk"},{src:"media/scene-kit.jpg",cap:"Evidence collection kit"},{src:"media/scene-report.jpg",cap:"The incident report SEC-RUH-2026-0417 (training case file)"}],
+sylvia:[{src:"media/sylvia-hidden-text.jpg",cap:"Hidden white-on-white text recovered from a document"},{src:"media/sylvia-metadata.jpg",cap:"Metadata comparison between two versions of a document"}],
+dar:[{src:"media/dar-awareness.jpg",cap:"The reveal: the awareness page after the simulated scam"},{src:"media/dar-listing.jpg",cap:"The lure: a fictional apartment listing with a verified badge and low price"}],
+misp:[{src:"media/cti-pipeline.jpg",cap:"The big picture: 3 orgs, 11 events, 5 alerts, 6 analyzers, 1 decision"},{src:"media/cti-dunequixote.jpg",cap:"Case: DuneQuixote, analyzer results on each observable"},{src:"media/cti-cortex.jpg",cap:"TheHive alerts and Cortex analyzer jobs"},{src:"media/cti-sharing.jpg",cap:"Selective sharing: who sees what"},{src:"media/cti-orgs.jpg",cap:"MISP organisations and roles"}],
+eviltwin:[{src:"media/evil-twin-design.jpg",cap:"Defense network design: attack path 1 to 3, defenses A to D"}]
+};
+const DOM=["All","DFIR","Detection","Malware","CTI","AI","Network","Awareness"];
+const ST={done:"Closed",wip:"Active",team:"Team case"};
+const COL={DFIR:"var(--dfir)",Detection:"var(--det)",Malware:"var(--mal)",CTI:"var(--cti)",AI:"var(--ai)",Network:"var(--net)",Awareness:"var(--aw)"};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=i=>document.getElementById(i);
+let dom="All",skill=null;
+
+const used=s=>C.filter(c=>c.tools.includes(s)).length>0;
+const flt=$("filters"),grid=$("cases"),act=$("active");
+flt.innerHTML=DOM.map(d=>`<button data-d="${d}" aria-pressed="${d==="All"}" style="--t:${COL[d]||"var(--ink)"}"><i></i>${d} <span class="m">${d==="All"?C.length:C.filter(c=>c.d.includes(d)).length}</span></button>`).join("");
+function render(){
+  const list=C.filter(c=>(dom==="All"||c.d.includes(dom))&&(!skill||c.tools.includes(skill)));
+  grid.innerHTML=list.map(c=>{const m=(M[c.k]||[])[0],th=m?`<span class="th">${/\.(mp4|webm)$/i.test(m.src)?(m.poster?`<img src="${esc(m.poster)}" alt="">`:`<span>▶ video</span>`):`<img src="${esc(m.src)}" alt="" loading="lazy">`}</span>`:`<span class="th art"><b>${c.id.slice(5)}</b><em>${c.d[0]}</em></span>`;return `<button class="case" data-k="${c.k}" style="--c:${COL[c.d[0]]}">${th}<span class="id"><span>${c.id} · ${c.y}</span><span class="st ${c.s}">${ST[c.s]}</span></span><h3>${esc(c.t)}</h3><p>${esc(c.sum)}</p><span class="tags">${c.d.map(x=>`<span style="--t:${COL[x]}">${x}</span>`).join("")}</span></button>`}).join("")||`<p class="lead">No case files match.</p>`;
+  act.innerHTML=skill?`Showing cases that use <b>${esc(skill)}</b> <button id="clr">clear</button>`:"";
+  flt.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.d===dom));
+  document.querySelectorAll(".sk button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===skill));
+}
+flt.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;dom=b.dataset.d;render();drawMap()});
+act.addEventListener("click",e=>{if(e.target.id==="clr"){skill=null;render()}});
+grid.addEventListener("click",e=>{const b=e.target.closest(".case");if(b)openCase(b.dataset.k)});
+
+$("sk").innerHTML=SK.map(([h,a])=>`<div><h3>${h}</h3><div>${a.map(s=>`<button data-s="${esc(s)}" aria-pressed="false">${esc(s)}</button>`).join("")}</div></div>`).join("");
+$("sk").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const s=b.dataset.s;
+  if(!used(s)){skill=null;render();say(`<span class="m">${esc(s)}: used in training labs (CyberPro+ / Tuwaiq). Case file coming soon.</span>`);return}
+  skill=skill===s?null:s;dom="All";render();$("cases-h").scrollIntoView()});
+
+$("tl").innerHTML=TL.map(([t,h,p,hi])=>`<div class="ev${hi?" hi":""}"><time>${t}</time><h3>${h}</h3><p>${p}</p></div>`).join("");
+
+const dlg=$("dlg");let cur=0;
+function openCase(k){const c=C.find(x=>x.k===k);if(!c)return;cur=C.indexOf(c);dlg.style.setProperty("--c",COL[c.d[0]]);
+  $("did").textContent=`${c.id} · ${c.y} · ${ST[c.s]}`;$("dt").textContent=c.t;
+  const md=M[c.k]||[];
+  const gal=md.length?`<div><div class="gal" id="gal">${md.map(m=>`<figure>${/\.(mp4|webm)$/i.test(m.src)?`<video src="${esc(m.src)}" ${m.poster?`poster="${esc(m.poster)}"`:""} controls playsinline preload="metadata"></video>`:`<img src="${esc(m.src)}" alt="${esc(m.cap||c.t)}">`}${m.cap?`<figcaption>${esc(m.cap)}</figcaption>`:""}</figure>`).join("")}</div>${md.length>1?`<div class="gn"><button data-g="-1" aria-label="Previous">‹</button><button data-g="1" aria-label="Next">›</button></div>`:""}</div>`:`<div class="dart"><b>${c.id.slice(5)}</b><span>${c.d.join(" · ")}</span></div>`;
+  $("db").innerHTML=gal+`<div><h4>Brief</h4><p>${esc(c.sum)}</p></div><div><h4>The problem</h4><p>${esc(c.prob)}</p></div><div><h4>${c.hd||"What I did"}</h4><ul>${c.did.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div><div><h4>Outcome</h4><p>${esc(c.out)}</p></div><div><h4>Tools</h4><div class="tags">${c.tools.map(x=>`<span>${esc(x)}</span>`).join("")}</div></div>`;
+  if(!dlg.open)dlg.showModal();$("db").scrollTop=0}
+$("pv").addEventListener("click",()=>openCase(C[(cur-1+C.length)%C.length].k));
+$("nx").addEventListener("click",()=>openCase(C[(cur+1)%C.length].k));
+$("x").addEventListener("click",()=>dlg.close());
+$("db").addEventListener("click",e=>{const b=e.target.closest("button[data-g]");const g=$("gal");if(b&&g)g.scrollBy({left:g.clientWidth*b.dataset.g,behavior:"smooth"})});
+dlg.addEventListener("keydown",e=>{const g=$("gal");if(g&&(e.key==="ArrowRight"||e.key==="ArrowLeft"))g.scrollBy({left:g.clientWidth*(e.key==="ArrowRight"?1:-1),behavior:"smooth"})});
+dlg.addEventListener("close",()=>dlg.querySelectorAll("video").forEach(v=>v.pause()));
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
+
+const out=$("out"),cmd=$("cmd");let hist=[],hi=0;
+function say(h){out.insertAdjacentHTML("beforeend",h+"\n");out.scrollTop=out.scrollHeight}
+const P={
+help:()=>`<span class="k">Commands</span>
+  whoami          who I am
+  ls cases        list case files
+  open &lt;case&gt;     open a case (e.g. open 1, open nabih)
+  cat skills      my toolkit
+  certs           certifications
+  timeline        career timeline
+  contact         how to reach me
+  play            open the challenge
+  clues           show clues found
+  clear           clear the screen`,
+whoami:()=>`<span class="c">Mai Al-Hadi</span>
+<span class="m">DFIR & Threat Intelligence · Riyadh</span>
+IT graduate, Taif University (honors) · DFIR training, Tuwaiq Academy
+Focus: digital forensics, detection engineering, CTI, AI agent forensics
+Type <span class="k">ls cases</span> to see my work.`,
+"ls cases":()=>C.map(c=>`<span class="m">${c.id}</span>  <button data-o="${c.k}">${esc(c.t)}</button>`).join("\n"),
+"cat skills":()=>SK.map(([h,a])=>`<span class="k">${h}</span>\n  ${a.map(esc).join(", ")}`).join("\n"),
+certs:()=>`CompTIA CySA+ · CompTIA Security+ · CompTIA Network+
+EC-Council CASE .NET · NCA CyberPro+ program`,
+timeline:()=>TL.map(([t,h])=>`<span class="m">${t.padEnd(20)}</span>${h}`).join("\n"),
+contact:()=>`GitHub   <a href="https://github.com/Vvi89" target="_blank" rel="noopener">github.com/Vvi89</a>
+LinkedIn <a href="https://www.linkedin.com/in/mai-al-hadi-b674a1284/" target="_blank" rel="noopener">linkedin.com/in/mai-al-hadi-b674a1284</a>
+Or scroll to the contact section.`,
+"sudo hire mai":()=>`<span class="m">[sudo] checking credentials...</span>
+<span class="k">✔</span> 45 Wazuh rules verified
+<span class="k">✔</span> ${C.length} case files closed or active
+<span class="k">✔</span> Ready for a hands-on DFIR / SOC role
+<span class="r">Permission granted.</span> See <a href="#contact">contact</a>.`
+};
+function run(raw){const v=raw.trim();if(!v)return;
+  say(`<span class="r">mai@dfir:~$</span> <span class="c">${esc(v)}</span>`);
+  const l=v.toLowerCase().replace(/\s+/g," ");
+  if(l==="clear"){out.innerHTML="";return}
+  if(l==="ls")return say(P["ls cases"]());
+  if(l.startsWith("open ")){const a=l.slice(5).trim();const n=parseInt(a.replace(/case-?/,""),10);
+    const c=C.find(x=>x.k===a)||(n?C[n-1]:null);
+    if(c){say(`<span class="m">opening ${c.id}...</span>`);openCase(c.k)}else say(`<span class="r">case not found.</span> Try <span class="k">ls cases</span>.`);return}
+  if(P[l])return say(P[l]());
+  if(l.startsWith("sudo"))return say(`<span class="r">mai is not in the sudoers file.</span> This incident will be reported. (try: sudo hire mai)`);
+  say(`<span class="r">command not found:</span> ${esc(v)}. Type <span class="k">help</span>.`)}
+$("tform").addEventListener("submit",e=>{e.preventDefault();hist.push(cmd.value);hi=hist.length;run(cmd.value);cmd.value=""});
+cmd.addEventListener("keydown",e=>{if(e.key==="ArrowUp"&&hi>0){cmd.value=hist[--hi];e.preventDefault()}else if(e.key==="ArrowDown"){hi=Math.min(hist.length,hi+1);cmd.value=hist[hi]||""}});
+document.querySelector(".chips").addEventListener("click",e=>{const b=e.target.closest("button");if(b)run(b.dataset.c)});
+out.addEventListener("click",e=>{const b=e.target.closest("button[data-o]");if(b)openCase(b.dataset.o)});
+
+const svg=$("map"),info=$("mapinfo"),NS="http://www.w3.org/2000/svg";
+const FD=DOM.slice(1);
+function drawMap(){
+  const cx=500,cy=300;
+  let h=`<g>`;
+  const pos={};
+  FD.forEach((d,i)=>{const a=-Math.PI/2+i*2*Math.PI/FD.length;pos[d]=[cx+Math.cos(a)*330,cy+Math.sin(a)*205]});
+  FD.forEach(d=>{const[x,y]=pos[d];h+=`<line class="edge" x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="${COL[d]}" stroke-width="2" opacity="${dom==="All"||dom===d?.7:.15}"/>`});
+  C.forEach(c=>{if(c.d.length>1){const[a,b]=c.d.map(d=>pos[d]);h+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="#ffffff" stroke-opacity=".07" stroke-width="1.5"/>`}});
+  h+=`<g class="core"><circle cx="${cx}" cy="${cy}" r="70" fill="#1d2126" stroke="url(#gr)" stroke-width="3"/><text x="${cx}" y="${cy-6}" text-anchor="middle" font-size="22" font-weight="700" fill="#eceef0">Mai</text><text x="${cx}" y="${cy+20}" text-anchor="middle" font-size="15" fill="#9aa4ad">Al-Hadi</text></g>`;
+  FD.forEach(d=>{const[x,y]=pos[d],list=C.filter(c=>c.d[0]===d),on=dom==="All"||dom===d;
+    h+=`<g class="dn" data-d="${d}" tabindex="0" role="button" aria-label="Filter ${d}" opacity="${on?1:.35}"><circle class="ring" cx="${x}" cy="${y}" r="54" fill="${COL[d]}" fill-opacity=".12" stroke="${COL[d]}" stroke-width="2"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="18" font-weight="700" fill="${COL[d]}">${d}</text></g>`;
+    list.forEach((c,j)=>{const a=-Math.PI/2+j*2*Math.PI/Math.max(list.length,1)+.4,r=78;
+      h+=`<circle class="cd" data-k="${c.k}" cx="${x+Math.cos(a)*r}" cy="${y+Math.sin(a)*r}" r="8" fill="${COL[d]}" stroke="#111315" stroke-width="3" opacity="${on?1:.3}"><title>${esc(c.t)}</title></circle>`})});
+  h+=`</g><defs><linearGradient id="gr" x1="0" x2="1"><stop offset="0" stop-color="#2fd4c0"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs>`;
+  svg.innerHTML=h}
+drawMap();$("mc").textContent=`${C.length} cases across ${FD.length} fields`;
+svg.addEventListener("mouseover",e=>{const t=e.target.closest(".cd");if(t){const c=C.find(x=>x.k===t.dataset.k);info.innerHTML=`<b>${esc(c.t)}</b>${c.id} · ${c.y} · ${c.d.join(", ")}`}else{const g=e.target.closest(".dn");if(g){const d=g.dataset.d,n=C.filter(c=>c.d.includes(d)).length;info.innerHTML=`<b style="color:${COL[d]}">${d}</b>${n} case files. Click to filter.`}}});
+svg.addEventListener("click",e=>{const t=e.target.closest(".cd");if(t)return openCase(t.dataset.k);const g=e.target.closest(".dn");if(g){dom=dom===g.dataset.d?"All":g.dataset.d;render();drawMap();$("cases-h").scrollIntoView()}});
+svg.addEventListener("keydown",e=>{const g=e.target.closest(".dn");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();dom=g.dataset.d;render();drawMap();$("cases-h").scrollIntoView()}});
+const rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(!rm&&"IntersectionObserver" in window){const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;io.unobserve(en.target);const b=en.target,n=+b.dataset.n,em=b.querySelector("em"),t0=performance.now();
+  const step=t=>{const p=Math.min(1,(t-t0)/1100),v=Math.round(n*(1-(1-p)**3));b.firstChild.nodeValue=v;if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{threshold:.6});
+  document.querySelectorAll(".stat b[data-n]").forEach(b=>io.observe(b))}
+/* clues */
+const CL={term:"Ran a command in the terminal",case:"Opened a case file",map:"Explored the investigation map",game:"Solved the challenge",hire:"Found the hidden command"};
+let got=new Set();try{got=new Set(JSON.parse(sessionStorage.getItem("clues")||"[]"))}catch(e){}
+const cn=$("clues");const showC=()=>{cn.querySelector("b").textContent=got.size};showC();
+function toast(t,b){const d=document.createElement("div");d.innerHTML=`<b>${t}</b>${b}`;$("toast").append(d);setTimeout(()=>d.remove(),3800)}
+function clue(k){if(got.has(k))return;got.add(k);try{sessionStorage.setItem("clues",JSON.stringify([...got]))}catch(e){}showC();cn.classList.remove("pop");void cn.offsetWidth;cn.classList.add("pop");
+  toast(`Clue ${got.size}/5 found`,CL[k]);if(got.size===5){setTimeout(()=>{toast("Investigation complete","You found every clue. Want to talk? See contact.");confetti()},900)}}
+function confetti(){if(rm)return;const cs=["#ff5a63","#2fd4c0","#ff9f43","#a78bfa","#c7f464","#5aa9ff","#f472b6"];for(let i=0;i<70;i++){const e=document.createElement("i");e.className="cf";e.style.left=Math.random()*100+"vw";e.style.background=cs[i%cs.length];e.style.animationDuration=(1.6+Math.random()*1.6)+"s";e.style.animationDelay=Math.random()*.4+"s";document.body.append(e);setTimeout(()=>e.remove(),3800)}}
+const _open=openCase;openCase=function(k){_open(k);clue("case")};
+svg.addEventListener("mouseover",()=>clue("map"),{once:true});
+$("tform").addEventListener("submit",()=>clue("term"));
+document.querySelector(".chips").addEventListener("click",e=>{if(e.target.closest("button"))clue("term")});
+const _run=run;run=function(v){_run(v);if(/^sudo hire mai$/i.test(v.trim()))clue("hire")};
+
+/* challenge */
+const G=[
+["09:12:03","explorer.exe opened Q4_bonus_report.docx",0],
+["09:12:05","winword.exe started powershell.exe -nop -w hidden",1,"500554 Office app spawning a shell: a phishing macro"],
+["09:12:06","powershell.exe: New-Object Net.Sockets.TCPClient('10.0.0.66',4444)",1,"500545 PowerShell reverse shell"],
+["09:13:40","svchost.exe checked for Windows updates",0],
+["09:14:02","chrome.exe GET https://intranet.local/home",0],
+["09:15:30","cmd.exe: vssadmin delete shadows /all /quiet",1,"500551 Shadow copy deletion: ransomware preparation"],
+["09:16:10","OneDrive.exe synced 3 files",0],
+["09:17:44","Teams.exe joined meeting 'Weekly sync'",0]];
+const gl=$("glog");let done=false;
+function gdraw(){gl.innerHTML=G.map((g,i)=>`<button data-i="${i}" aria-pressed="false"><span>${g[0]}</span><span>${esc(g[1])}</span></button>`).join("");$("gsel").textContent="0 selected";$("gout").innerHTML="";done=false}
+gdraw();
+gl.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||done)return;b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!=="true");$("gsel").textContent=gl.querySelectorAll("[aria-pressed=true]").length+" selected"});
+$("gsub").addEventListener("click",()=>{const sel=[...gl.querySelectorAll("[aria-pressed=true]")].map(b=>+b.dataset.i);if(!sel.length){$("gout").textContent="Pick at least one line first.";return}
+  done=true;let hit=0,miss=0;gl.querySelectorAll("button").forEach(b=>{const i=+b.dataset.i,bad=G[i][2],p=sel.includes(i);if(bad&&p){b.classList.add("hit");hit++}else if(!bad&&p){b.classList.add("miss");miss++}else if(bad)b.classList.add("lost")});
+  const rules=G.filter(g=>g[2]).map(g=>`<li>${esc(g[3])}</li>`).join("");
+  if(hit===3&&!miss){$("gout").innerHTML=`<b>Case closed. You caught all three.</b> The attacker went from a phishing document to a reverse shell to wiping backups. The rules that fire:<ul>${rules}</ul>`;clue("game");confetti()}
+  else $("gout").innerHTML=`<b>${hit} of 3 found${miss?`, ${miss} false positive${miss>1?"s":""}`:""}.</b> Green is right, orange is a false alarm, red you missed. The rules that catch the attack:<ul>${rules}</ul>`});
+$("grst").addEventListener("click",gdraw);
+P.play=()=>{setTimeout(()=>$("game-s").scrollIntoView(),50);return `<span class="k">Opening challenge:</span> Spot the attack.`};
+P.clues=()=>`Clues found: ${got.size}/5\n`+Object.entries(CL).map(([k,v])=>`${got.has(k)?'<span class="k">✔</span>':'<span class="m">·</span>'} ${got.has(k)?v:"???"}`).join("\n");
+
+/* rotating role */
+const ROLES=["DFIR Analyst","Detection Engineer","Threat Intelligence","AI Agent Forensics","Incident Responder"];
+if(!rm){let ri=0,ci=ROLES[0].length,del=true;const rot=$("rot");setInterval(()=>{const w=ROLES[ri];if(del){ci--;if(ci<=0){del=false;ri=(ri+1)%ROLES.length}}else{ci++;if(ci>=ROLES[ri].length+14){del=true;ci=ROLES[ri].length}}rot.textContent=ROLES[ri].slice(0,Math.min(ci,ROLES[ri].length))||"\u00a0"},70)}
+
+/* hero network canvas */
+{const cv=$("net"),cx=cv.getContext("2d");let W,H,pts=[],m={x:-999,y:-999},run2=true;
+ const size=()=>{const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);const n=Math.min(70,Math.round(W*H/16000));pts=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35}))};
+ const draw=()=>{cx.clearRect(0,0,W,H);for(const p of pts){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1}
+  for(let i=0;i<pts.length;i++){const a=pts[i];for(let j=i+1;j<pts.length;j++){const b=pts[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<120){cx.strokeStyle=`rgba(127,166,196,${(1-d/120)*.35})`;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}}
+   const dm=Math.hypot(a.x-m.x,a.y-m.y);if(dm<170){cx.strokeStyle=`rgba(47,212,192,${(1-dm/170)*.8})`;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(m.x,m.y);cx.stroke()}
+   cx.fillStyle=dm<170?"#2fd4c0":"rgba(167,139,250,.7)";cx.beginPath();cx.arc(a.x,a.y,dm<170?2.6:1.8,0,7);cx.fill()}};
+ const loop=()=>{if(run2)draw();if(!rm)requestAnimationFrame(loop)};
+ const hero=document.querySelector(".hero");hero.addEventListener("pointermove",e=>{const r=cv.getBoundingClientRect();m.x=e.clientX-r.left;m.y=e.clientY-r.top});hero.addEventListener("pointerleave",()=>{m.x=m.y=-999});
+ const nro=new ResizeObserver(size);nro.observe(cv);size();
+ const nio=new IntersectionObserver(es=>{run2=es[0].isIntersecting});nio.observe(hero);loop()}
+
+/* card tilt + spotlight */
+grid.addEventListener("pointermove",e=>{const c=e.target.closest(".case");if(!c||rm)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.setProperty("--mx",x*100+"%");c.style.setProperty("--my",y*100+"%");c.style.setProperty("--rx",((.5-y)*6)+"deg");c.style.setProperty("--ry",((x-.5)*8)+"deg")});
+grid.addEventListener("pointerout",e=>{const c=e.target.closest(".case");if(c&&!c.contains(e.relatedTarget)){c.style.setProperty("--rx","0deg");c.style.setProperty("--ry","0deg")}});
+
+/* boot intro, once per session */
+{const bo=$("boot");let seen=false;try{seen=sessionStorage.getItem("booted")==="1";sessionStorage.setItem("booted","1")}catch(e){}
+ if(!seen&&!rm){bo.hidden=false;const L=[['hd','DFIR LAB CONSOLE v2.6'],['','> mounting evidence image ............ '],['ok','OK'],['','\n> verifying SHA-256 ................... '],['ok','MATCH'],['','\n> loading '+C.length+' case files .............. '],['ok','DONE'],['','\n> analyst: Mai Al-Hadi'],['','\n> status: '],['ok','ready to investigate']];
+  const px=$("bootx");let i=0;const end=()=>{bo.classList.add("off");setTimeout(()=>bo.remove(),500)};
+  const step=()=>{if(i>=L.length){setTimeout(end,450);return}const[c,t]=L[i++];const sp=document.createElement("span");if(c)sp.className=c;sp.textContent=(c==="hd"?t+"\n":t);px.append(sp);setTimeout(step,c==="ok"?140:180)};
+  step();bo.addEventListener("click",end);addEventListener("keydown",end,{once:true})}else bo.remove()}
+
+addEventListener("claude:export",e=>e.detail.setRows("#cases",C.map(c=>({Case:c.id,Title:c.t,Domain:c.d.join(", "),Status:ST[c.s],Date:c.y,Summary:c.sum,"What I did":c.did.join("; "),Outcome:c.out,Tools:c.tools.join(", ")}))));
+
+say(`<span class="m">DFIR lab console · last login: today</span>`);
+run("whoami");
+render();
+}
+</script>
+</body>
+</html>
