@@ -432,7 +432,7 @@ const SK=[
 ["AI & engineering",["Python","AI agents","Hermes Agent","PyQt6"]]
 ];
 const TL=[
-["2020 – 2025","BS in Information Technology","Taif University, College of Computer and Information Sciences. Graduated with honors.",0],
+["2020 – 2025","Bachelor of Science in Information Technology","Taif University, College of Computer and Information Sciences. Graduated with honors.",0],
 ["Oct 2025 – May 2026","NCA CyberPro+ program","SOC simulations, Riyadh.",0],
 ["2026","SOC simulation win at World Defense Show","My team won the SOC simulation competition.",1],
 ["Oct – Dec 2026","DFIR training, Tuwaiq Academy","Windows, memory, mobile and drone forensics, CTI, malware analysis, AI agent forensics.",0],
@@ -477,7 +477,7 @@ $("sk").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)re
   if(!used(s)){skill=null;render();say(`<span class="m">${esc(s)}: used in training labs (CyberPro+ / Tuwaiq). Case file coming soon.</span>`);return}
   skill=skill===s?null:s;dom="All";render();$("cases-h").scrollIntoView()});
 
-$("tl").innerHTML=TL.map(([t,h,p,hi])=>`<div class="ev${hi?" hi":""}"><time>${t}</time><h3>${h}</h3><p>${p}</p></div>`).join("");
+$("tl").innerHTML=[...TL].reverse().map(([t,h,p,hi])=>`<div class="ev${hi?" hi":""}"><time>${t}</time><h3>${h}</h3><p>${p}</p></div>`).join("");
 
 const FL={
 nabih:[["How a detection fires",[["Attack","Kali, portal abuse, PowerShell"],["Logs",["PHP portal","Sysmon","File integrity"]],["Wazuh manager","Custom decoder + 45 rules"],["Correlation","Attempt, then success, then impact"],["Alert","Dashboard · MITRE · severity",1]]],
@@ -541,7 +541,7 @@ Type <span class="k">ls cases</span> to see my work.`,
 "cat skills":()=>SK.map(([h,a])=>`<span class="k">${h}</span>\n  ${a.map(esc).join(", ")}`).join("\n"),
 certs:()=>`CompTIA CySA+ · CompTIA Security+ · CompTIA Network+
 EC-Council CASE .NET · NCA CyberPro+ program`,
-timeline:()=>TL.map(([t,h])=>`<span class="m">${t.padEnd(20)}</span>${h}`).join("\n"),
+timeline:()=>[...TL].reverse().map(([t,h])=>`<span class="m">${t.padEnd(20)}</span>${h}`).join("\n"),
 contact:()=>`LinkedIn <a href="https://www.linkedin.com/in/mai-al-hadi-b674a1284/" target="_blank" rel="noopener">linkedin.com/in/mai-al-hadi-b674a1284</a>
 Email    mai.9alsubaie@gmail.com
 CV       <a href="https://vvi89.github.io/Mai_Al-Hadi_CV.pdf" target="_blank" rel="noopener">Download CV (PDF)</a>`,
